@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Java: Programación Orientada a Objetos (POO) - Guía Educativa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-java.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Java: Programación Orientada a Objetos</h1>
+      <p>Conceptos clave con explicaciones claras y ejemplos prácticos.</p>
+      <a class="cta" href="#temario">Comenzar</a>
+    </div>
+    <nav class="top-nav">
+      <div class="brand">POO en Java</div>
+      <input id="nav-toggle" type="checkbox" aria-label="Abrir menú" />
+      <label for="nav-toggle" class="burger" aria-hidden="true">☰</label>
+      <ul class="menu">
+        <li><a href="#poo">¿Qué es POO?</a></li>
+        <li><a href="#clase">Clase</a></li>
+        <li><a href="#met-atr">Métodos y Atributos</a></li>
+        <li><a href="#visibilidad">Visibilidad</a></li>
+        <li><a href="#encap">Encapsulamiento</a></li>
+        <li><a href="#ctor">Constructores</a></li>
+        <li><a href="#herencia">Herencia y Agregación</a></li>
+        <li><a href="#abstract">Abstractos</a></li>
+        <li><a href="#final">final</a></li>
+        <li><a href="#interfaces">Interfaces</a></li>
+        <li><a href="#excepciones">Excepciones</a></li>
+        <li><a href="#hilos">Hilos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="temario">
+    <section id="poo" class="card reveal">
+      <h2>¿Qué es el paradigma POO?</h2>
+      <p>
+        La Programación Orientada a Objetos (POO) organiza el software como un conjunto de
+        objetos que combinan <strong>estado</strong> (datos) y <strong>comportamiento</strong> (métodos).
+        Sus pilares son: <em>abstracción</em>, <em>encapsulamiento</em>, <em>herencia</em> y <em>polimorfismo</em>.
+      </p>
+      <pre><code class="language-java">// Un "objeto" es una instancia de una clase
+class Punto {
+    int x, y;            // estado
+    void mover(int dx, int dy) { // comportamiento
+        x += dx;
+        y += dy;
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+        Punto p = new Punto();
+        p.mover(5, -2);
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="clase" class="card reveal">
+      <h2>¿Qué es una clase?</h2>
+      <p>
+        Una <strong>clase</strong> es el plano o plantilla para crear objetos.
+        Define atributos (datos) y métodos (acciones). Cada objeto creado se llama <em>instancia</em>.
+      </p>
+      <pre><code class="language-java">public class Persona {
+    String nombre; // atributo
+    int edad;      // atributo
+
+    void saludar() { // método
+        System.out.println("Hola, soy " + nombre);
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="met-atr" class="card reveal">
+      <h2>Métodos y Atributos</h2>
+      <p>
+        Los <strong>atributos</strong> guardan el estado y los <strong>métodos</strong> definen el comportamiento.
+        Un método puede recibir parámetros y retornar valores.
+      </p>
+      <pre><code class="language-java">class Calculadora {
+    // Atributos (generalmente privados)
+    private int memoria = 0;
+
+    // Método con retorno
+    public int sumar(int a, int b) {
+        memoria = a + b;
+        return memoria;
+    }
+
+    // Método sin retorno (void)
+    public void limpiar() {
+        memoria = 0;
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="visibilidad" class="card reveal">
+      <h2>Visibilidad: public, private, protected (y default)</h2>
+      <p>
+        La <strong>visibilidad</strong> controla desde dónde se puede acceder a un miembro:
+      </p>
+      <ul>
+        <li><code>public</code>: accesible desde cualquier lugar.</li>
+        <li><code>private</code>: accesible solo dentro de la misma clase.</li>
+        <li><code>protected</code>: accesible en el mismo paquete y en subclases.</li>
+        <li><em>default</em> (sin modificador): accesible solo en el mismo paquete.</li>
+      </ul>
+      <pre><code class="language-java">public class Caja {
+    public String id;     // todos la ven
+    private double saldo; // solo la clase
+    protected String tipo;// paquete + herencia
+
+    void depositar(double monto) { // default (package-private)
+        saldo += monto;
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="encap" class="card reveal">
+      <h2>Encapsulamiento: getters y setters</h2>
+      <p>
+        El <strong>encapsulamiento</strong> oculta los detalles internos y expone una interfaz segura.
+        Se logra con atributos privados y <em>getters/setters</em> controlados.
+      </p>
+      <pre><code class="language-java">public class Usuario {
+    private String email;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("Email inválido");
+        }
+        this.email = email;
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="ctor" class="card reveal">
+      <h2>Constructor y Sobrecarga</h2>
+      <p>
+        El <strong>constructor</strong> inicializa el objeto. La <strong>sobrecarga</strong> permite varios
+        constructores o métodos con el mismo nombre pero diferentes parámetros.
+      </p>
+      <pre><code class="language-java">public class Punto {
+    int x, y;
+
+    public Punto() { // constructor por defecto
+        this(0, 0);
+    }
+
+    public Punto(int x, int y) { // sobrecarga
+        this.x = x;
+        this.y = y;
+    }
+
+    public void mover(int dx, int dy) { // sobrecarga de métodos
+        x += dx; y += dy;
+    }
+
+    public void mover(Punto otro) {
+        x += otro.x; y += otro.y;
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="herencia" class="card reveal">
+      <h2>Herencia y Agregación</h2>
+      <p>
+        La <strong>herencia</strong> permite crear clases hijas que reutilizan y extienden una clase base.
+        La <strong>agregación</strong> es una relación "tiene-un" entre objetos.
+      </p>
+      <pre><code class="language-java">// Herencia
+class Animal {
+    public void hacerSonido() { System.out.println("..."); }
+}
+class Perro extends Animal {
+    @Override public void hacerSonido() { System.out.println("Guau"); }
+}
+
+// Agregación (Perro tiene-una Correa)
+class Correa {}
+class Paseador {
+    private Correa correa; // agregado
+    public Paseador(Correa correa) { this.correa = correa; }
+}
+</code></pre>
+    </section>
+
+    <section id="abstract" class="card reveal">
+      <h2>Clases y Métodos Abstractos</h2>
+      <p>
+        Una <strong>clase abstracta</strong> no puede instanciarse y puede tener métodos abstractos
+        (sin implementación), que deben implementarse en las subclases.
+      </p>
+      <pre><code class="language-java">public abstract class Figura {
+    public abstract double area();
+}
+
+class Circulo extends Figura {
+    private double r;
+    public Circulo(double r) { this.r = r; }
+    @Override public double area() { return Math.PI * r * r; }
+}
+</code></pre>
+    </section>
+
+    <section id="final" class="card reveal">
+      <h2>c-m-a final (clase, método, atributo)</h2>
+      <p>
+        <code>final</code> en Java significa:
+      </p>
+      <ul>
+        <li><strong>atributo final</strong>: su referencia/valor no cambia tras inicializarse.</li>
+        <li><strong>método final</strong>: no puede ser sobrescrito.</li>
+        <li><strong>clase final</strong>: no puede tener subclases.</li>
+      </ul>
+      <pre><code class="language-java">public final class Utiles { // no heredable
+    public static final double PI = 3.14159; // constante
+
+    public final void imprimir(String s) { // no sobrescribible
+        System.out.println(s);
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="interfaces" class="card reveal">
+      <h2>Interfaces</h2>
+      <p>
+        Una <strong>interface</strong> define un contrato de métodos. Una clase puede implementar varias
+        interfaces, permitiendo polimorfismo flexible.
+      </p>
+      <pre><code class="language-java">interface Reproducible {
+    void reproducir();
+}
+
+class Cancion implements Reproducible {
+    @Override public void reproducir() {
+        System.out.println("♫ Sonando...");
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="excepciones" class="card reveal">
+      <h2>Excepciones</h2>
+      <p>
+        Las <strong>excepciones</strong> manejan errores de forma controlada con <code>try</code>, <code>catch</code>,
+        <code>finally</code> y <code>throw</code>.
+      </p>
+      <pre><code class="language-java">public class Division {
+    public static int dividir(int a, int b) {
+        if (b == 0) throw new ArithmeticException("No se puede dividir por cero");
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(dividir(10, 0));
+        } catch (ArithmeticException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Fin");
+        }
+    }
+}
+</code></pre>
+    </section>
+
+    <section id="hilos" class="card reveal">
+      <h2>Hilos (Threads)</h2>
+      <p>
+        Los <strong>hilos</strong> permiten ejecutar tareas en paralelo. Se pueden crear extendiendo
+        <code>Thread</code> o implementando <code>Runnable</code>.
+      </p>
+      <pre><code class="language-java">public class DemoHilos {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 3; i++) {
+                System.out.println("Tarea A " + i);
+                try { Thread.sleep(500); } catch (InterruptedException ignored) {}
+            }
+        });
+
+        Thread t2 = new Thread(new Contador());
+
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println("Listo");
+    }
+
+    static class Contador implements Runnable {
+        public void run() {
+            for (int i = 0; i < 3; i++) {
+                System.out.println("Tarea B " + i);
+                try { Thread.sleep(400); } catch (InterruptedException ignored) {}
+            }
+        }
+    }
+}
+</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 POO en Java — Material educativo para fines didácticos.</p>
+  </footer>
+</body>
+</html>
